@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Directory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a52;
+            --secondary: #d4a574;
+            --accent: #c44536;
+            --bg-main: #fafaf8;
+            --bg-card: #ffffff;
+            --text-dark: #2d2d2d;
+            --text-mid: #666666;
+            --text-light: #999999;
+            --border: #e5e5e0;
+            --shadow: rgba(26, 58, 82, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(212, 165, 116, 0.1) 100%);
+            pointer-events: none;
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+            position: relative;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .panel {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 12px var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .panel-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--bg-main);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: white;
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #a83a2e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(196, 69, 54, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            padding-left: 45px;
+            background: white;
+        }
+
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+        }
+
+        .counselor-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .counselor-card:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 4px 16px var(--shadow);
+            transform: translateX(5px);
+        }
+
+        .counselor-name {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .counselor-role {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .counselor-school {
+            font-size: 0.95rem;
+            color: var(--text-mid);
+            margin-bottom: 12px;
+        }
+
+        .counselor-email {
+            font-family: monospace;
+            background: var(--bg-main);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            border: 1px solid var(--border);
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: transparent;
+            color: var(--text-light);
+            width: auto;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border);
+            margin: 0;
+        }
+
+        .delete-btn:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            transform: none;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, #2d5573 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .export-section {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px solid var(--border);
+        }
+
+        .export-btn {
+            background: var(--secondary);
+            margin-top: 0;
+        }
+
+        .export-btn:hover {
+            background: #c49564;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 968px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>School Directory</h1>
+        <p class="subtitle">Organize and find contact information of school staff</p>
+        <p class="subtitle" style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">📢 This is a shared database - all visitors can view and edit entries</p>
+    </header>
+
+    <div class="container">
+        <div class="main-grid">
+            <!-- Add Counselor Panel -->
+            <div class="panel">
+                <h2 class="panel-title">Add Counselor</h2>
+                
+                <!-- AI Search Section -->
+                <div style="background: linear-gradient(135deg, #f0f7ff 0%, #e6f2ff 100%); padding: 20px; border-radius: 10px; margin-bottom: 25px; border: 2px solid #b8d4f1;">
+                    <h3 style="font-family: 'Crimson Pro', serif; font-size: 1.3rem; color: var(--primary); margin-bottom: 15px;">🤖 AI-Powered Search</h3>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label for="aiSchoolSearch">School or District Name</label>
+                        <input type="text" id="aiSchoolSearch" placeholder="e.g., Lincoln High School, Springfield District">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <button type="button" id="aiSearchBtn" style="background: #2d5573; margin-top: 0;">
+                            <span id="searchBtnText">🔍 Find Counselors</span>
+                        </button>
+                        <button type="button" id="aiSearchPrincipalsBtn" style="background: #c44536; margin-top: 0;">
+                            <span id="searchPrincipalsBtnText">🏫 Find Principals</span>
+                        </button>
+                    </div>
+                    <div id="aiResults" style="margin-top: 15px; display: none;">
+                        <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid var(--border);">
+                            <p style="font-size: 0.9rem; color: var(--text-mid); margin-bottom: 10px;" id="aiResultsTitle">AI found the following:</p>
+                            <div id="aiResultsList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 20px 0; color: var(--text-light); font-size: 0.9rem;">OR</div>
+
+                <h3 style="font-family: 'Crimson Pro', serif; font-size: 1.3rem; color: var(--primary); margin-bottom: 15px;">Manual Entry</h3>
+                <form id="counselorForm">
+                    <div class="form-group">
+                        <label for="counselorName">Counselor Name *</label>
+                        <input type="text" id="counselorName" required placeholder="Jane Smith">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="role">Role *</label>
+                        <select id="role" required>
+                            <option value="">Select role...</option>
+                            <option value="Guidance Counselor">Guidance Counselor</option>
+                            <option value="School Counselor">School Counselor</option>
+                            <option value="College Counselor">College Counselor</option>
+                            <option value="Career Counselor">Career Counselor</option>
+                            <option value="Principal">Principal</option>
+                            <option value="Assistant Principal">Assistant Principal</option>
+                            <option value="Vice Principal">Vice Principal</option>
+                            <option value="Department Head">Department Head</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="schoolName">School/District Name *</label>
+                        <input type="text" id="schoolName" required placeholder="Lincoln High School">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" required placeholder="jane.smith@school.edu">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone (Optional)</label>
+                        <input type="tel" id="phone" placeholder="(555) 123-4567">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Notes (Optional)</label>
+                        <textarea id="notes" rows="3" placeholder="Additional information..."></textarea>
+                    </div>
+
+                    <button type="submit">Add Counselor</button>
+                </form>
+            </div>
+
+            <!-- Counselor List Panel -->
+            <div class="panel">
+                <h2 class="panel-title">Counselor Database</h2>
+                
+                <div class="stats" id="stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalCount">0</div>
+                        <div class="stat-label">Total Counselors</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="schoolCount">0</div>
+                        <div class="stat-label">Schools/Districts</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="emailCount">0</div>
+                        <div class="stat-label">Email Addresses</div>
+                    </div>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search by name, school, or role...">
+                </div>
+
+                <div id="counselorList">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📋</div>
+                        <p>No counselors added yet. Start by adding your first entry!</p>
+                    </div>
+                </div>
+
+                <div class="export-section">
+                    <button class="export-btn" onclick="exportToCSV()">📥 Export to CSV</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let counselors = [];
+
+        // Load data on startup
+        async function loadData() {
+            try {
+                const result = await window.storage.list('counselor:', true);
+                if (result && result.keys && result.keys.length > 0) {
+                    const loadPromises = result.keys.map(async (key) => {
+                        try {
+                            const data = await window.storage.get(key, true);
+                            if (data && data.value) {
+                                return JSON.parse(data.value);
+                            }
+                        } catch (err) {
+                            console.log('Key not found:', key);
+                        }
+                        return null;
+                    });
+                    
+                    const loadedCounselors = await Promise.all(loadPromises);
+                    counselors = loadedCounselors.filter(c => c !== null);
+                    renderCounselors();
+                }
+            } catch (error) {
+                console.log('No existing data found, starting fresh');
+            }
+        }
+
+        // Save counselor to storage
+        async function saveCounselor(counselor) {
+            try {
+                const key = `counselor:${counselor.id}`;
+                await window.storage.set(key, JSON.stringify(counselor), true);
+            } catch (error) {
+                console.error('Error saving counselor:', error);
+                alert('Failed to save counselor. Please try again.');
+            }
+        }
+
+        // Delete counselor from storage
+        async function deleteCounselor(id) {
+            try {
+                const key = `counselor:${id}`;
+                await window.storage.delete(key, true);
+            } catch (error) {
+                console.error('Error deleting counselor:', error);
+            }
+        }
+
+        // Add counselor
+        document.getElementById('counselorForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const counselor = {
+                id: Date.now(),
+                name: document.getElementById('counselorName').value,
+                role: document.getElementById('role').value,
+                school: document.getElementById('schoolName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                notes: document.getElementById('notes').value,
+                dateAdded: new Date().toISOString()
+            };
+
+            await saveCounselor(counselor);
+            counselors.push(counselor);
+            renderCounselors();
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            renderCounselors(e.target.value);
+        });
+
+        // Render counselors
+        function renderCounselors(searchTerm = '') {
+            const listDiv = document.getElementById('counselorList');
+            
+            let filteredCounselors = counselors;
+            
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filteredCounselors = counselors.filter(c => 
+                    c.name.toLowerCase().includes(term) ||
+                    c.school.toLowerCase().includes(term) ||
+                    c.role.toLowerCase().includes(term) ||
+                    c.email.toLowerCase().includes(term)
+                );
+            }
+
+            // Update stats
+            document.getElementById('totalCount').textContent = counselors.length;
+            document.getElementById('schoolCount').textContent = new Set(counselors.map(c => c.school)).size;
+            document.getElementById('emailCount').textContent = counselors.filter(c => c.email).length;
+
+            if (filteredCounselors.length === 0) {
+                listDiv.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <p>${searchTerm ? 'No counselors match your search.' : 'No counselors added yet.'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listDiv.innerHTML = filteredCounselors.map(counselor => `
+                <div class="counselor-card">
+                    <button class="delete-btn" onclick="removeCounselor(${counselor.id})">Delete</button>
+                    <div class="counselor-name">${counselor.name}</div>
+                    <div class="counselor-role">${counselor.role}</div>
+                    <div class="counselor-school">📍 ${counselor.school}</div>
+                    ${counselor.email ? `<div class="counselor-email">✉ ${counselor.email}</div>` : ''}
+                    ${counselor.phone ? `<div style="margin-top: 8px; color: var(--text-mid); font-size: 0.9rem;">📞 ${counselor.phone}</div>` : ''}
+                    ${counselor.notes ? `<div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-mid);">${counselor.notes}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Remove counselor
+        async function removeCounselor(id) {
+            if (confirm('Are you sure you want to delete this counselor?')) {
+                await deleteCounselor(id);
+                counselors = counselors.filter(c => c.id !== id);
+                renderCounselors();
+            }
+        }
+
+        // Export to CSV
+        function exportToCSV() {
+            if (counselors.length === 0) {
+                alert('No data to export!');
+                return;
+            }
+
+            const headers = ['Name', 'Role', 'School/District', 'Email', 'Phone', 'Notes', 'Date Added'];
+            const csvContent = [
+                headers.join(','),
+                ...counselors.map(c => [
+                    `"${c.name}"`,
+                    `"${c.role}"`,
+                    `"${c.school}"`,
+                    `"${c.email}"`,
+                    `"${c.phone || ''}"`,
+                    `"${c.notes || ''}"`,
+                    `"${new Date(c.dateAdded).toLocaleDateString()}"`
+                ].join(','))
+            ].join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `counselor-contacts-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Load data on page load
+        loadData();
+
+        // AI-Powered Search Functionality
+        document.getElementById('aiSearchBtn').addEventListener('click', async function() {
+            await performAISearch('counselors');
+        });
+
+        document.getElementById('aiSearchPrincipalsBtn').addEventListener('click', async function() {
+            await performAISearch('principals');
+        });
+
+        async function performAISearch(searchType) {
+            const schoolName = document.getElementById('aiSchoolSearch').value.trim();
+            
+            if (!schoolName) {
+                alert('Please enter a school or district name');
+                return;
+            }
+
+            const searchBtn = searchType === 'counselors' ? document.getElementById('aiSearchBtn') : document.getElementById('aiSearchPrincipalsBtn');
+            const searchBtnText = searchType === 'counselors' ? document.getElementById('searchBtnText') : document.getElementById('searchPrincipalsBtnText');
+            const aiResults = document.getElementById('aiResults');
+            const aiResultsList = document.getElementById('aiResultsList');
+            const aiResultsTitle = document.getElementById('aiResultsTitle');
+
+            // Show loading state
+            searchBtn.disabled = true;
+            const originalText = searchBtnText.textContent;
+            searchBtnText.textContent = '🔄 Searching...';
+            aiResults.style.display = 'none';
+
+            const searchPrompt = searchType === 'counselors' 
+                ? `Search the web and find contact information for guidance counselors and school counselors at "${schoolName}". Focus on counselors who work with students on academic planning, college prep, and student support.`
+                : `Search the web and find contact information for principals, assistant principals, and vice principals at "${schoolName}".`;
+
+            try {
+                // Call Claude API with web search to find staff
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 1000,
+                        messages: [{
+                            role: 'user',
+                            content: `${searchPrompt}
+
+Return ONLY a JSON array of staff found, with no other text or markdown. Each person should have:
+- name (full name)
+- role (exact title: Guidance Counselor, School Counselor, Principal, Assistant Principal, Vice Principal, etc.)
+- email (if found)
+- phone (if found, otherwise empty string)
+
+If you cannot find any staff, return an empty array: []
+
+Example format:
+[
+  {
+    "name": "Jane Smith",
+    "role": "Guidance Counselor",
+    "email": "jsmith@school.edu",
+    "phone": "(555) 123-4567"
+  }
+]`
+                        }],
+                        tools: [{
+                            type: "web_search_20250305",
+                            name: "web_search"
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                
+                // Extract text from response
+                let responseText = '';
+                if (data.content) {
+                    for (const item of data.content) {
+                        if (item.type === 'text') {
+                            responseText += item.text;
+                        }
+                    }
+                }
+
+                // Parse JSON from response
+                let staffFound = [];
+                try {
+                    // Remove markdown code blocks if present
+                    const cleanText = responseText.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+                    staffFound = JSON.parse(cleanText);
+                } catch (e) {
+                    console.error('Parse error:', e);
+                    throw new Error('Could not parse AI response');
+                }
+
+                // Update results title
+                aiResultsTitle.textContent = searchType === 'counselors' 
+                    ? 'AI found the following counselors:' 
+                    : 'AI found the following principals:';
+
+                // Display results
+                if (staffFound.length === 0) {
+                    aiResultsList.innerHTML = `
+                        <div style="padding: 15px; text-align: center; color: var(--text-mid);">
+                            <p>😔 No ${searchType} found for "${schoolName}"</p>
+                            <p style="font-size: 0.85rem; margin-top: 8px;">Try searching with a different name or add manually below.</p>
+                        </div>
+                    `;
+                } else {
+                    aiResultsList.innerHTML = staffFound.map((c, idx) => `
+                        <div style="background: var(--bg-main); padding: 12px; border-radius: 6px; margin-bottom: 10px; border: 1px solid var(--border);">
+                            <div style="font-weight: 600; color: var(--primary); margin-bottom: 4px;">${c.name}</div>
+                            <div style="font-size: 0.85rem; color: var(--accent); margin-bottom: 4px;">${c.role}</div>
+                            ${c.email ? `<div style="font-size: 0.85rem; color: var(--text-mid);">✉ ${c.email}</div>` : ''}
+                            ${c.phone ? `<div style="font-size: 0.85rem; color: var(--text-mid);">📞 ${c.phone}</div>` : ''}
+                            <button type="button" onclick="addAICounselor(${idx})" style="margin-top: 10px; padding: 8px 16px; font-size: 0.85rem; width: 100%;">
+                                ➕ Add to Database
+                            </button>
+                        </div>
+                    `).join('');
+
+                    // Store results temporarily for adding
+                    window.aiSearchResults = staffFound;
+                    window.currentSchoolSearch = schoolName;
+                }
+
+                aiResults.style.display = 'block';
+
+            } catch (error) {
+                console.error('AI Search Error:', error);
+                alert(`Error searching for ${searchType}. Please try again or add manually.`);
+            } finally {
+                searchBtn.disabled = false;
+                searchBtnText.textContent = originalText;
+            }
+        }
+
+        // Add AI-found counselor to database
+        async function addAICounselor(index) {
+            const counselor = window.aiSearchResults[index];
+            const schoolName = window.currentSchoolSearch;
+
+            const newCounselor = {
+                id: Date.now(),
+                name: counselor.name,
+                role: counselor.role,
+                school: schoolName,
+                email: counselor.email || '',
+                phone: counselor.phone || '',
+                notes: 'Added via AI search',
+                dateAdded: new Date().toISOString()
+            };
+
+            await saveCounselor(newCounselor);
+            counselors.push(newCounselor);
+            renderCounselors();
+
+            // Show confirmation
+            alert(`✅ ${counselor.name} added to database!`);
+        }
+    </script>
+</body>
+</html>
